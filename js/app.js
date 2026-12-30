@@ -639,7 +639,8 @@ document.addEventListener('DOMContentLoaded', () => {
       canvas.deleteSelected();
     } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
       e.preventDefault();
-      canvas.undo();
+      if (e.shiftKey) canvas.redo();
+      else canvas.undo();
     } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') {
       e.preventDefault();
       canvas.redo();
